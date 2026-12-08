@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050b18" />
+  <title>SUPPORT VANZ – DONATE</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. CSS VARIABLES & THEME SYSTEM
+       ========================================= */
+    :root {
+      --bg-primary: #050b18;
+      --bg-gradient: radial-gradient(circle at 15% 10%, #0f254a 0%, #071124 45%, #030711 100%);
+      --glass-bg: rgba(15, 29, 56, 0.58);
+      --glass-bg-hover: rgba(22, 42, 78, 0.72);
+      --glass-border: rgba(56, 189, 248, 0.18);
+      --glass-border-strong: rgba(56, 189, 248, 0.45);
+      --nav-bg: rgba(7, 15, 32, 0.85);
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      
+      --accent-blue: #38bdf8;
+      --accent-primary: #2563eb;
+      --accent-gradient: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      --accent-glow: 0 8px 25px rgba(37, 99, 235, 0.4);
+      
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      --input-bg: rgba(6, 14, 30, 0.65);
+      --shadow-card: 0 12px 32px -4px rgba(0, 0, 0, 0.45);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --nav-height: 74px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0f6ff;
+      --bg-gradient: radial-gradient(circle at 15% 10%, #dbeafe 0%, #eff6ff 50%, #f8fafc 100%);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg-hover: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(37, 99, 235, 0.16);
+      --glass-border-strong: rgba(37, 99, 235, 0.45);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      
+      --accent-blue: #0284c7;
+      --accent-primary: #1d4ed8;
+      --accent-gradient: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      --accent-glow: 0 8px 24px rgba(29, 78, 216, 0.25);
+      
+      --input-bg: rgba(241, 245, 249, 0.9);
+      --shadow-card: 0 10px 28px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =========================================
+       2. RESET & BASE STYLES
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg-primary);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+      padding-bottom: calc(var(--nav-height) + 28px);
+    }
+
+    /* Decorative Background Orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #1d4ed8;
+      top: -60px;
+      right: -60px;
+    }
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #0284c7;
+      bottom: 80px;
+      left: -80px;
+    }
+
+    /* =========================================
+       3. LOADING SCREEN
+       ========================================= */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #040914;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-ring {
+      width: 56px;
+      height: 56px;
+      border: 3px solid rgba(56, 189, 248, 0.15);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 16px;
+    }
+    .loader-brand {
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+    .loader-brand span {
+      color: #38bdf8;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================
+       4. HEADER & LAYOUT CONTAINER
+       ========================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: var(--accent-glow);
+    }
+    .brand-logo span {
+      color: var(--accent-blue);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 18px 24px;
+    }
+
+    /* =========================================
+       5. PAGE TRANSITIONS & GLASS CARDS
+       ========================================= */
+    .page-section {
+      display: none;
+      animation: pageEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--glass-border-strong);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-blue);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* =========================================
+       6. BUTTONS
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      box-shadow: var(--accent-glow);
+      width: 100%;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border-strong);
+    }
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-blue);
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.32);
+      width: 100%;
+    }
+    .btn-whatsapp:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================
+       7. BERANDA (HOME PAGE)
+       ========================================= */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.28) 0%, rgba(15, 29, 56, 0.72) 100%);
+    }
+    [data-theme="light"] .hero-card {
+      background: linear-gradient(145deg, rgba(219, 234, 254, 0.9) 0%, rgba(255, 255, 255, 0.92) 100%);
+    }
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, #38bdf8, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="light"] .hero-title span {
+      background: linear-gradient(90deg, #1d4ed8, #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-tagline {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .data-disclaimer {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px dashed var(--glass-border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Goals Grid */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 520px) {
+      .goals-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .goal-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+    .goal-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, 0.18);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .goal-text h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .goal-text p {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       8. DONATE PAGE
+       ========================================= */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pay-card {
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: rgba(15, 29, 56, 0.35);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    [data-theme="light"] .pay-card {
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .pay-card.selected {
+      border-color: var(--accent-blue);
+      background: rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    .pay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .pay-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pay-logo-box {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-gopay {
+      background: #00aed6;
+      color: #ffffff;
+    }
+    .logo-dana {
+      background: #118eea;
+      color: #ffffff;
+    }
+    .radio-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pay-card.selected .radio-indicator {
+      border-color: var(--accent-blue);
+    }
+    .pay-card.selected .radio-indicator::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+    .pay-number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--input-bg);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+    }
+    .pay-number {
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+    }
+
+    /* Nominal Grid */
+    .nominal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 480px) {
+      .nominal-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .nom-btn {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .nom-btn:hover {
+      border-color: var(--accent-blue);
+    }
+    .nom-btn.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--accent-glow);
+    }
+
+    .custom-nominal-wrap {
+      display: none;
+      margin-bottom: 16px;
+      animation: pageEnter 0.25s ease;
+    }
+    .custom-nominal-wrap.visible {
+      display: block;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+    .summary-row:last-child {
+      margin-bottom: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent-blue);
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+      margin-top: 10px;
+    }
+    .steps-list li {
+      position: relative;
+      padding-left: 30px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .steps-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent-blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .manual-verify-notice {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* =========================================
+       9. FORM ELEMENTS & DUKUNGAN PAGE
+       ========================================= */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--text-primary);
+    }
+    .form-control {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .form-control:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    textarea.support-textarea {
+      min-height: 250px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .char-counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+    .char-counter-row.limit-near {
+      color: var(--warning);
+    }
+    .char-counter-row.limit-max {
+      color: var(--danger);
+    }
+
+    .preview-box {
+      background: var(--input-bg);
+      border: 1px dashed var(--glass-border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .preview-header {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .preview-content {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+    }
+    .empty-preview-state {
+      text-align: center;
+      padding: 14px 8px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* =========================================
+       10. PROFIL PAGE
+       ========================================= */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .avatar-wrapper {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 14px;
+    }
+    .avatar-img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-blue);
+      box-shadow: var(--accent-glow);
+      background: #0f172a;
+    }
+    .status-dot {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 3px solid var(--bg-primary);
+    }
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .profile-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 14px 0 6px;
+    }
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 0.85rem;
+    }
+    .info-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+    .info-item-right {
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+      word-break: break-all;
+    }
+    .info-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .info-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       11. BOTTOM NAVIGATION BAR (FIXED 4 ITEMS)
+       ========================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--glass-border);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 100%;
+    }
+    .nav-item {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+    }
+    .nav-item span {
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .nav-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 32px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent-blue);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+    .nav-item.active {
+      color: var(--accent-blue);
+    }
+    .nav-item.active::before {
+      transform: scaleX(1);
+    }
+    .nav-item.active svg {
+      transform: translateY(-2px) scale(1.1);
+      color: var(--accent-blue);
+    }
+
+    /* =========================================
+       12. MODALS, TOAST & SCROLL TO TOP
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #0c182e;
+      border: 1px solid var(--glass-border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      color: #f8fafc;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    [data-theme="light"] .modal-box {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .modal-body {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .photo-preview-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-blue);
+      margin: 12px auto;
+      display: block;
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 400px;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--accent-blue);
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideDown 0.3s ease forwards;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll to top button */
+    #scrollTopBtn {
+      position: fixed;
+      right: 18px;
+      bottom: calc(var(--nav-height) + 16px);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border: none;
+      box-shadow: var(--accent-glow);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 95;
+      transition: transform 0.25s ease;
+    }
+    #scrollTopBtn.show {
+      display: flex;
+    }
+    #scrollTopBtn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 18px 12px 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .app-footer strong {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-brand">SUPPORT <span>VANZ</span></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#beranda" class="brand-logo" onclick="navigateTo('beranda'); return false;">
+        <div class="brand-icon">
+          <!-- Sparkles / Heart SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </div>
+        <div>SUPPORT <span>VANZ</span></div>
+      </a>
+
+      <button id="themeToggle" class="theme-toggle" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema">
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="iconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="iconMoon" style="display:none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- =====================================
+         HALAMAN 1: BERANDA
+         ===================================== -->
+    <section id="page-beranda" class="page-section active">
+      <div class="glass-card hero-card">
+        <div class="badge-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Platform Apresiasi &amp; Dukungan Kreator
+        </div>
+        <h1 class="hero-title">Selamat Datang di <span>Support Vanz</span></h1>
+        <p class="hero-tagline">"Dukungan Kecilmu, Semangat Besar Untuk Berkarya."</p>
+        <p class="section-desc">
+          Halo! Terima kasih telah berkunjung. Website resmi ini dibuat sebagai wadah bagi teman-teman dan komunitas yang ingin memberikan apresiasi, semangat, serta dukungan moral maupun materi untuk membantu Vanz terus menciptakan karya digital yang bermanfaat.
+        </p>
+        <button class="btn btn-primary" onclick="navigateTo('donate')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          Mulai Mendukung
+        </button>
+      </div>
+
+      <!-- Statistik -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="statTotalDonasi">Rp 0</div>
+          <div class="stat-label">Estimasi Dukungan Tercatat</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statSupporterCount">0</div>
+          <div class="stat-label">Partisipasi Supporter</div>
+        </div>
+      </div>
+
+      <div class="data-disclaimer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="min-width:18px; color: var(--accent-blue);">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>
+          <strong>Informasi Transparansi:</strong> Data statistik di atas merupakan catatan informasi lokal di perangkat (belum terhubung ke server/database pusat). Setiap transaksi diverifikasi secara manual oleh Vanz.
+        </span>
+      </div>
+
+      <!-- Tujuan Donasi -->
+      <div class="glass-card">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+          </svg>
+          Tujuan Dukungan &amp; Donasi
+        </h2>
+        <p class="section-desc">Setiap kontribusi yang kamu berikan akan dialokasikan secara bertanggung jawab untuk:</p>
+
+        <div class="goals-grid">
+          <div class="goal-item">
+            <div class="goal-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>
+              </svg>
+            </div>
+            <div class="goal-text">
+              <h4>Proyek Kreatif</h4>
+              <p>Mengembangkan ide konten dan karya kreatif baru secara konsisten.</p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/>
+              </svg>
+            </div>
+            <div class="goal-text">
+              <h4>Pembuatan Game 2D</h4>
+              <p>Mendukung riset, aset visual, dan pengembangan game 2D indie.</p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div class="goal-text">
+              <h4>Website &amp; Aplikasi</h4>
+              <p>Membangun tools digital, website interaktif, dan aplikasi bermanfaat.</p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="goal-text">
+              <h4>Operasional Proyek</h4>
+              <p>Membantu biaya perangkat, kuota riset, dan kebutuhan pengembangan Vanz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Ajakan -->
+      <div class="glass-card" style="text-align: center;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Punya Pesan Penyemangat untuk Vanz?</h3>
+        <p class="section-desc" style="margin-bottom: 14px;">
+          Dukungan tidak selalu berupa materi. Doa, masukan, dan pesan positifmu sangat berarti!
+        </p>
+        <button class="btn btn-outline" style="width: 100%;" onclick="navigateTo('dukungan')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+          </svg>
+          Kirim Pesan Dukungan
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 2: DONATE
+         ===================================== -->
+    <section id="page-donate" class="page-section">
+      <div class="glass-card">
+        <div class="badge-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+          Metode Pembayaran Resmi
+        </div>
+        <h2 class="section-title">Kirim Dukungan Donasi</h2>
+        <p class="section-desc">Pilih metode pembayaran e-wallet di bawah ini, salin nomor tujuan, lalu lakukan transfer melalui aplikasi Anda.</p>
+
+        <!-- Pilihan Metode Pembayaran -->
+        <div class="payment-methods">
+          <!-- GOPAY -->
+          <div class="pay-card selected" id="card-GOPAY" onclick="selectPaymentMethod('GOPAY')">
+            <div class="pay-top">
+              <div class="pay-brand">
+                <div class="pay-logo-box logo-gopay">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                  </svg>
+                  GOPAY
+                </div>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">E-Wallet GoPay</span>
+              </div>
+              <div class="radio-indicator"></div>
+            </div>
+            <div class="pay-number-row" onclick="event.stopPropagation()">
+              <span class="pay-number">088975176662</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyNumber('088975176662', 'GoPay')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                SALIN NOMOR
+              </button>
+            </div>
+          </div>
+
+          <!-- DANA -->
+          <div class="pay-card" id="card-DANA" onclick="selectPaymentMethod('DANA')">
+            <div class="pay-top">
+              <div class="pay-brand">
+                <div class="pay-logo-box logo-dana">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+                  </svg>
+                  DANA
+                </div>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">Dompet Digital DANA</span>
+              </div>
+              <div class="radio-indicator"></div>
+            </div>
+            <div class="pay-number-row" onclick="event.stopPropagation()">
+              <span class="pay-number">088975176662</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyNumber('088975176662', 'DANA')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                SALIN NOMOR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Switch Buttons -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="selectPaymentMethod('GOPAY')">Pilih GoPay</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="selectPaymentMethod('DANA')">Pilih DANA</button>
+        </div>
+
+        <!-- Pilihan Nominal -->
+        <label class="form-label">Pilih Nominal Donasi</label>
+        <div class="nominal-grid" id="nominalGrid">
+          <button type="button" class="nom-btn" data-amount="5000" onclick="selectNominal(5000, this)">Rp5.000</button>
+          <button type="button" class="nom-btn active" data-amount="10000" onclick="selectNominal(10000, this)">Rp10.000</button>
+          <button type="button" class="nom-btn" data-amount="15000" onclick="selectNominal(15000, this)">Rp15.000</button>
+          <button type="button" class="nom-btn" data-amount="20000" onclick="selectNominal(20000, this)">Rp20.000</button>
+          <button type="button" class="nom-btn" data-amount="25000" onclick="selectNominal(25000, this)">Rp25.000</button>
+          <button type="button" class="nom-btn" data-amount="50000" onclick="selectNominal(50000, this)">Rp50.000</button>
+          <button type="button" class="nom-btn" data-amount="100000" onclick="selectNominal(100000, this)">Rp100.000</button>
+          <button type="button" class="nom-btn" data-amount="custom" onclick="selectNominal('custom', this)">Lainnya</button>
+        </div>
+
+        <!-- Input Nominal Lainnya -->
+        <div class="custom-nominal-wrap" id="customNominalWrap">
+          <label for="customNominalInput" class="form-label">Masukkan Nominal Donasi (Minimal Rp1.000)</label>
+          <input type="number" id="customNominalInput" class="form-control" placeholder="Contoh: 35000" min="1000" max="100000000" oninput="handleCustomNominalInput()" />
+        </div>
+
+        <!-- Ringkasan Donasi -->
+        <div class="summary-box">
+          <div class="summary-row">
+            <span style="color: var(--text-secondary);">Metode Dipilih</span>
+            <strong id="summaryMethod">GOPAY</strong>
+          </div>
+          <div class="summary-row">
+            <span style="color: var(--text-secondary);">Nomor Tujuan</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong>088975176662</strong>
+              <button type="button" class="btn btn-outline btn-sm" style="padding: 4px 8px; font-size: 0.72rem;" onclick="copyNumber('088975176662', selectedMethod)">Salin</button>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span>Total Nominal Donasi</span>
+            <span id="summaryAmount">Rp10.000</span>
+          </div>
+        </div>
+
+        <!-- Peringatan Verifikasi Manual -->
+        <div class="manual-verify-notice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" style="min-width:20px;">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <div>
+            <strong>Catatan Penting:</strong> Website ini tidak memproses saldo secara otomatis. Pastikan Anda telah melakukan transfer ke nomor <strong>088975176662</strong>, lalu klik tombol konfirmasi di bawah agar Vanz dapat memverifikasi pembayaran Anda secara manual via WhatsApp.
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-whatsapp" onclick="confirmDonationWhatsApp()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Konfirmasi Pembayaran via WhatsApp
+        </button>
+      </div>
+
+      <!-- Petunjuk Pembayaran -->
+      <div class="glass-card">
+        <h3 class="section-title" style="font-size: 1rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Petunjuk Pembayaran
+        </h3>
+        <ol class="steps-list">
+          <li>Pilih metode pembayaran <strong>GoPay</strong> atau <strong>DANA</strong> dan pilih nominal donasi yang diinginkan.</li>
+          <li>Tekan tombol <strong>SALIN NOMOR</strong> untuk menyalin nomor tujuan <strong>088975176662</strong>.</li>
+          <li>Buka aplikasi GoPay atau DANA di HP Anda, lalu lakukan transfer sesuai nominal tersebut.</li>
+          <li>Simpan bukti transfer (screenshot), kemudian tekan tombol <strong>Konfirmasi Pembayaran via WhatsApp</strong> untuk mengirim detail ke Vanz.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 3: DUKUNGAN (PESAN)
+         ===================================== -->
+    <section id="page-dukungan" class="page-section">
+      <div class="glass-card">
+        <div class="badge-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+          </svg>
+          Pesan &amp; Apresiasi
+        </div>
+        <h2 class="section-title">Berikan Pesan Dukunganmu</h2>
+        <p class="section-desc">Tuliskan pesan, doa, kritik, atau saran untuk membantu Vanz terus berkembang.</p>
+
+        <form id="supportForm" onsubmit="handleSupportSubmit(event)">
+          <div class="form-group">
+            <label for="senderName" class="form-label">Nama Pengirim</label>
+            <input type="text" id="senderName" class="form-control" placeholder="Masukkan nama atau panggilanmu..." maxlength="60" oninput="updateMessagePreview()" required />
+          </div>
+
+          <div class="form-group">
+            <label for="supportMessage" class="form-label">Pesan atau Komentar</label>
+            <textarea id="supportMessage" class="form-control support-textarea" placeholder="Masukkan pesan dukunganmu di sini..." maxlength="2000" oninput="updateMessagePreview()" required></textarea>
+            <div class="char-counter-row" id="charCounterRow">
+              <span>Batas maksimal 2.000 karakter</span>
+              <span><strong id="charCount">0</strong> / 2000</span>
+            </div>
+          </div>
+
+          <!-- Preview Pesan -->
+          <div class="preview-box">
+            <div class="preview-header">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              Preview Pesan WhatsApp
+            </div>
+            <div id="messagePreviewOutput" class="preview-content">
+              <div class="empty-preview-state">
+                Belum ada pesan yang ditulis. Mulai ketik nama dan pesanmu di atas untuk melihat pratinjau otomatis.
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            KIRIM
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 4: PROFIL
+         ===================================== -->
+    <section id="page-profil" class="page-section">
+      <div class="glass-card profile-header">
+        <div class="avatar-wrapper">
+          <img id="profileAvatarImg" class="avatar-img" alt="Foto Profil Vanz" />
+          <span class="status-dot" title="Kreator Aktif"></span>
+        </div>
+
+        <div class="profile-name-row">
+          <h2 class="profile-name" id="displayProfileName">VANZ</h2>
+        </div>
+
+        <p style="font-size: 0.84rem; color: var(--accent-blue); font-weight: 600; margin-bottom: 6px;">
+          Kreator Digital • Game 2D &amp; Web Developer
+        </p>
+        <p class="section-desc" style="max-width: 480px; margin-bottom: 10px;">
+          Membangun karya kreatif, game 2D, dan website interaktif dengan penuh dedikasi. Terima kasih telah mendukung perjalanan berkarya Vanz!
+        </p>
+
+        <!-- Hidden File Input -->
+        <input type="file" id="avatarFileInput" accept="image/png, image/jpeg, image/webp" style="display:none;" onchange="handleAvatarFileSelect(event)" />
+
+        <div class="profile-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('avatarFileInput').click()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+            </svg>
+            GANTI FOTO
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openEditNameModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            EDIT NAMA
+          </button>
+        </div>
+      </div>
+
+      <!-- Informasi Profil -->
+      <div class="glass-card">
+        <h3 class="section-title" style="font-size: 1rem; margin-bottom: 12px;">Informasi Kreator</h3>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Nama Kreator</span>
+            </div>
+            <div class="info-item-right" id="infoCreatorName">VANZ</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Status Kreator</span>
+            </div>
+            <div class="info-item-right" style="color: var(--success);">Aktif Berkarya</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Kontak WhatsApp</span>
+            </div>
+            <div class="info-item-right">0889-7517-6662</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+              <span>TikTok</span>
+            </div>
+            <div class="info-item-right">
+              <a href="https://www.tiktok.com/@vanz" target="_blank" rel="noopener noreferrer" class="info-link">@vanz</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--glass-border);">
+          <h4 style="font-size: 0.88rem; margin-bottom: 6px;">Tentang Support Vanz</h4>
+          <p class="section-desc" style="margin-bottom: 16px;">
+            Support Vanz adalah halaman dukungan resmi untuk memudahkan para pendukung memberikan apresiasi dan masukan secara langsung tanpa perantara rumit. Pengaturan foto dan nama profil di perangkat Anda tersimpan otomatis secara lokal.
+          </p>
+          <button type="button" class="btn btn-whatsapp" onclick="contactAdminWhatsApp()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            HUBUNGI ADMIN
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p><strong>SUPPORT VANZ – DONATE</strong></p>
+      <p style="margin-top: 3px;">"Terima Kasih Telah Menjadi Bagian dari Perjalanan Vanz."</p>
+      <p style="margin-top: 6px;">&copy; <span id="currentYear"></span> Support Vanz. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" aria-label="Kembali ke atas" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Fixed Bottom Navigation (4 Menu) -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-target="beranda" onclick="navigateTo('beranda')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="donate" onclick="navigateTo('donate')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span>Donate</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="dukungan" onclick="navigateTo('dukungan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+        </svg>
+        <span>Dukungan</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="profil" onclick="navigateTo('profil')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>
+        </svg>
+        <span>Profil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================
+       MODALS
+       ===================================== -->
+  <!-- Modal Konfirmasi Umum -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="confirmModalTitle">Konfirmasi</h3>
+      <div class="modal-body" id="confirmModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('confirmModal')">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="confirmModalBtn">Lanjutkan ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Preview Foto Profil -->
+  <div class="modal-backdrop" id="photoPreviewModal">
+    <div class="modal-box" style="text-align: center;">
+      <h3 class="modal-title">Pratinjau Foto Profil</h3>
+      <p class="modal-body" style="margin-bottom: 8px;">Gunakan foto ini sebagai foto profil baru?</p>
+      <img id="tempAvatarPreview" class="photo-preview-circle" alt="Preview Foto Baru" />
+      <div class="modal-actions" style="justify-content: center; margin-top: 16px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('photoPreviewModal')">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="saveAvatarPhoto()">Gunakan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Nama Profil -->
+  <div class="modal-backdrop" id="editNameModal">
+    <div class="modal-box">
+      <h3 class="modal-title">Edit Nama Profil</h3>
+      <div class="modal-body">
+        <label for="newNameInput" class="form-label">Masukkan Nama Baru</label>
+        <input type="text" id="newNameInput" class="form-control" maxlength="30" placeholder="Contoh: VANZ" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editNameModal')">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="saveProfileName()">Simpan Nama</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       STATE & CONSTANTS
+       ========================================= */
+    const WA_TARGET = '6288975176662';
+    const PAYMENT_NUMBER = '088975176662';
+    let selectedMethod = 'GOPAY';
+    let selectedNominal = 10000;
+    let isCustomNominal = false;
+    let pendingAvatarDataUrl = null;
+
+    // Default SVG Avatar Data URI
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#0ea5e9"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#g)"/>
+        <circle cx="100" cy="76" r="34" fill="#ffffff" fill-opacity="0.9"/>
+        <path d="M40 178c0-33 27-56 60-56s60 23 60 56" fill="#ffffff" fill-opacity="0.9"/>
+      </svg>
+    `);
+
+    /* =========================================
+       INITIALIZATION
+       ========================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current year automatically
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Load Theme
+      initTheme();
+
+      // Load Profile from localStorage
+      loadProfileData();
+
+      // Load & Animate Local Stats
+      initLocalStats();
+
+      // Hide loader smoothly
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        if (loader) loader.classList.add('hidden');
+      }, 450);
+
+      // Scroll listener for Scroll-to-Top button
+      window.addEventListener('scroll', () => {
+        const btn = document.getElementById('scrollTopBtn');
+        if (window.scrollY > 260) {
+          btn.classList.add('show');
+        } else {
+          btn.classList.remove('show');
+        }
+      });
+    });
+
+    /* =========================================
+       THEME (DARK / LIGHT MODE)
+       ========================================= */
+    function initTheme() {
+      const savedTheme = localStorage.getItem('sv_theme') || 'dark';
+      applyTheme(savedTheme);
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('sv_theme', next);
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const sun = document.getElementById('iconSun');
+      const moon = document.getElementById('iconMoon');
+      if (theme === 'dark') {
+        sun.style.display = 'block';
+        moon.style.display = 'none';
+      } else {
+        sun.style.display = 'none';
+        moon.style.display = 'block';
+      }
+    }
+
+    /* =========================================
+       NAVIGATION (SINGLE PAGE ROUTING)
+       ========================================= */
+    function navigateTo(pageId) {
+      const targetSection = document.getElementById('page-' + pageId);
+      if (!targetSection) return;
+
+      // Toggle sections
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      targetSection.classList.add('active');
+
+      // Update bottom nav active state
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================
+       TOAST NOTIFICATION
+       ========================================= */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" style="min-width:18px;">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* =========================================
+       LOCAL STATS & COUNTER ANIMATION
+       ========================================= */
+    function initLocalStats() {
+      const storedTotal = parseInt(localStorage.getItem('sv_local_total') || '0', 10);
+      const storedCount = parseInt(localStorage.getItem('sv_local_supporters') || '0', 10);
+
+      animateCounter('statTotalDonasi', storedTotal, true);
+      animateCounter('statSupporterCount', storedCount, false);
+    }
+
+    function animateCounter(elementId, targetValue, isCurrency) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      if (targetValue <= 0) {
+        el.textContent = isCurrency ? 'Rp 0' : '0';
+        return;
+      }
+
+      const duration = 900;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * targetValue);
+        el.textContent = isCurrency ? formatRupiah(current) : current.toLocaleString('id-ID');
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function recordLocalConfirmation(amount) {
+      const prevTotal = parseInt(localStorage.getItem('sv_local_total') || '0', 10);
+      const prevCount = parseInt(localStorage.getItem('sv_local_supporters') || '0', 10);
+      localStorage.setItem('sv_local_total', String(prevTotal + amount));
+      localStorage.setItem('sv_local_supporters', String(prevCount + 1));
+      initLocalStats();
+    }
+
+    /* =========================================
+       DONATE PAGE LOGIC
+       ========================================= */
+    function formatRupiah(num) {
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedMethod = method;
+      document.getElementById('card-GOPAY').classList.toggle('selected', method === 'GOPAY');
+      document.getElementById('card-DANA').classList.toggle('selected', method === 'DANA');
+      document.getElementById('summaryMethod').textContent = method;
+      showToast('Metode pembayaran ' + method + ' dipilih');
+    }
+
+    function selectNominal(value, btnEl) {
+      document.querySelectorAll('.nom-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const customWrap = document.getElementById('customNominalWrap');
+
+      if (value === 'custom') {
+        isCustomNominal = true;
+        customWrap.classList.add('visible');
+        const customInput = document.getElementById('customNominalInput');
+        customInput.focus();
+        handleCustomNominalInput();
+      } else {
+        isCustomNominal = false;
+        customWrap.classList.remove('visible');
+        selectedNominal = Number(value);
+        document.getElementById('summaryAmount').textContent = formatRupiah(selectedNominal);
+      }
+    }
+
+    function handleCustomNominalInput() {
+      const raw = document.getElementById('customNominalInput').value;
+      const val = parseInt(raw, 10);
+      if (!isNaN(val) && val > 0) {
+        selectedNominal = val;
+        document.getElementById('summaryAmount').textContent = formatRupiah(selectedNominal);
+      } else {
+        selectedNominal = 0;
+        document.getElementById('summaryAmount').textContent = 'Rp0';
+      }
+    }
+
+    async function copyNumber(numberText, label) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(numberText);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = numberText;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        showToast('Nomor ' + label + ' (' + numberText + ') berhasil disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Silakan salin manual: ' + numberText);
+      }
+    }
+
+    function confirmDonationWhatsApp() {
+      if (selectedNominal < 1000) {
+        showToast('Nominal donasi minimal Rp1.000.');
+        if (isCustomNominal) document.getElementById('customNominalInput').focus();
+        return;
+      }
+
+      const formattedNominal = formatRupiah(selectedNominal);
+      const waMessage =
+        `HALO SUPPORT VANZ!\n\n` +
+        `Saya ingin melakukan konfirmasi donasi:\n` +
+        `• Metode Pembayaran: ${selectedMethod}\n` +
+        `• Nomor Tujuan: ${PAYMENT_NUMBER}\n` +
+        `• Nominal Donasi: ${formattedNominal}\n\n` +
+        `Mohon dicek dan diverifikasi secara manual. Terima kasih!`;
+
+      openConfirmModal(
+        'Konfirmasi Pembayaran via WhatsApp',
+        `Anda akan membuka WhatsApp untuk mengonfirmasi donasi sebesar <strong>${formattedNominal}</strong> melalui <strong>${selectedMethod}</strong>.<br><br>Pastikan Anda sudah menyelesaikan transfer ke nomor <strong>${PAYMENT_NUMBER}</strong>.`,
+        () => {
+          recordLocalConfirmation(selectedNominal);
+          const url = `https://wa.me/${WA_TARGET}?text=${encodeURIComponent(waMessage)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      );
+    }
+
+    /* =========================================
+       DUKUNGAN (SUPPORT MESSAGE) LOGIC
+       ========================================= */
+    function buildSupportWhatsAppText(name, msg) {
+      return (
+        `HALO SUPPORT VANZ!\n\n` +
+        `Nama: ${name}\n\n` +
+        `Pesan Dukungan:\n${msg}\n\n` +
+        `Pesan ini dikirim melalui website Support Vanz.`
+      );
+    }
+
+    function updateMessagePreview() {
+      const nameInput = document.getElementById('senderName');
+      const msgInput = document.getElementById('supportMessage');
+      const charCountEl = document.getElementById('charCount');
+      const counterRow = document.getElementById('charCounterRow');
+      const previewEl = document.getElementById('messagePreviewOutput');
+
+      const len = msgInput.value.length;
+      charCountEl.textContent = len;
+
+      counterRow.classList.remove('limit-near', 'limit-max');
+      if (len >= 2000) {
+        counterRow.classList.add('limit-max');
+      } else if (len >= 1700) {
+        counterRow.classList.add('limit-near');
+      }
+
+      const cleanName = nameInput.value.trim();
+      const cleanMsg = msgInput.value.trim();
+
+      if (!cleanName && !cleanMsg) {
+        previewEl.innerHTML = `<div class="empty-preview-state">Belum ada pesan yang ditulis. Mulai ketik nama dan pesanmu di atas untuk melihat pratinjau otomatis.</div>`;
+        return;
+      }
+
+      const previewText = buildSupportWhatsAppText(cleanName || '[Nama Pengirim]', cleanMsg || '[Isi Pesan]');
+      previewEl.textContent = previewText;
+    }
+
+    function handleSupportSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('senderName').value.trim();
+      const msgVal = document.getElementById('supportMessage').value.trim();
+
+      if (!nameVal) {
+        showToast('Nama pengirim wajib diisi.');
+        document.getElementById('senderName').focus();
+        return;
+      }
+      if (!msgVal) {
+        showToast('Pesan dukungan tidak boleh kosong.');
+        document.getElementById('supportMessage').focus();
+        return;
+      }
+      if (msgVal.length > 2000) {
+        showToast('Pesan melebihi batas maksimal 2.000 karakter.');
+        return;
+      }
+
+      const fullText = buildSupportWhatsAppText(nameVal, msgVal);
+
+      openConfirmModal(
+        'Kirim Pesan ke WhatsApp Vanz',
+        `Pesan dukungan dari <strong>${escapeHTML(nameVal)}</strong> siap dikirim melalui WhatsApp ke nomor admin Support Vanz. Lanjutkan?`,
+        () => {
+          const url = `https://wa.me/${WA_TARGET}?text=${encodeURIComponent(fullText)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+          showToast('Membuka WhatsApp...');
+        }
+      );
+    }
+
+    /* =========================================
+       PROFIL & LOCALSTORAGE LOGIC
+       ========================================= */
+    function loadProfileData() {
+      const savedName = localStorage.getItem('sv_profile_name') || 'VANZ';
+      const savedAvatar = localStorage.getItem('sv_profile_avatar') || DEFAULT_AVATAR;
+
+      document.getElementById('displayProfileName').textContent = savedName;
+      document.getElementById('infoCreatorName').textContent = savedName;
+      document.getElementById('profileAvatarImg').src = savedAvatar;
+    }
+
+    function handleAvatarFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // Validate file type
+      const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        showToast('Format foto harus JPG, PNG, atau WEBP.');
+        event.target.value = '';
+        return;
+      }
+
+      // Validate max size (2MB)
+      const maxSize = 2 * 1024 * 1024;
+      if (file.size > maxSize) {
+        showToast('Ukuran foto maksimal 2 MB agar ringan disimpan.');
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingAvatarDataUrl = e.target.result;
+        document.getElementById('tempAvatarPreview').src = pendingAvatarDataUrl;
+        openModal('photoPreviewModal');
+      };
+      reader.onerror = function() {
+        showToast('Terjadi kesalahan saat membaca file gambar.');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function saveAvatarPhoto() {
+      if (!pendingAvatarDataUrl) return;
+      try {
+        localStorage.setItem('sv_profile_avatar', pendingAvatarDataUrl);
+        document.getElementById('profileAvatarImg').src = pendingAvatarDataUrl;
+        closeModal('photoPreviewModal');
+        showToast('Foto profil berhasil diperbarui!');
+      } catch (err) {
+        showToast('Penyimpanan browser penuh. Gunakan ukuran foto yang lebih kecil.');
+      }
+    }
+
+    function openEditNameModal() {
+      const currentName = document.getElementById('displayProfileName').textContent;
+      const input = document.getElementById('newNameInput');
+      input.value = currentName;
+      openModal('editNameModal');
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function saveProfileName() {
+      const rawName = document.getElementById('newNameInput').value.trim();
+      if (!rawName) {
+        showToast('Nama profil tidak boleh kosong.');
+        return;
+      }
+      if (rawName.length > 30) {
+        showToast('Nama maksimal 30 karakter.');
+        return;
+      }
+      localStorage.setItem('sv_profile_name', rawName);
+      document.getElementById('displayProfileName').textContent = rawName;
+      document.getElementById('infoCreatorName').textContent = rawName;
+      closeModal('editNameModal');
+      showToast('Nama profil berhasil diubah menjadi ' + rawName);
+    }
+
+    function contactAdminWhatsApp() {
+      const msg = 'HALO ADMIN SUPPORT VANZ! Saya ingin bertanya mengenai proyek atau dukungan.';
+      const url = `https://wa.me/${WA_TARGET}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =========================================
+       MODAL HELPERS
+       ========================================= */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openConfirmModal(title, htmlBody, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalBody').innerHTML = htmlBody;
+
+      const confirmBtn = document.getElementById('confirmModalBtn');
+      const newBtn = confirmBtn.cloneNode(true);
+      confirmBtn.parentNode.replaceChild(newBtn, confirmBtn);
+
+      newBtn.addEventListener('click', () => {
+        closeModal('confirmModal');
+        onConfirm();
+      });
+
+      openModal('confirmModal');
+    }
+  </script>
+</body>
+</html>
